@@ -5,107 +5,83 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { ScrollReveal } from "@/components/animations/ScrollReveal";
 import { HoverVideoMedia } from "@/components/products/HoverVideoMedia";
+import { getProductBySlug } from "@/lib/constants/products";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 
-// Bento grid lives inside max-w-7xl (≈1216px content width). Each variant's
-// `sizes` hint is capped to its actual max rendered width so next/image
-// doesn't fetch the 1080w/1200w srcset entries on high-DPR desktops where
-// they aren't needed.
-const CARD_SIZES = {
-  hero: "(min-width: 1024px) 600px, 100vw",
-  supporting: "(min-width: 1024px) 300px, 50vw",
-  banner: "(min-width: 1024px) 1200px, 100vw",
-} as const;
+const CARD_SIZES = "(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw";
 
-const featured: {
-  name: string;
+// 12 flagship products: 4 Dehydrated Vegetables, 6 Spices, 2 Herbal & Wellness.
+const featuredConfig: {
   slug: string;
-  image: string;
-  video?: string;
-  tag: string;
   moq: string;
   color: string;
-  variant: keyof typeof CARD_SIZES;
-  span: string;
-  height: string;
 }[] = [
   {
-    name: "Dehydrated Garlic Flakes",
+    slug: "dehydrated-white-onion-flakes",
+    moq: "MOQ 200 KG",
+    color: "from-stone-900/40 via-stone-900/10 to-stone-950/80",
+  },
+  {
+    slug: "dehydrated-white-onion-powder",
+    moq: "MOQ 200 KG",
+    color: "from-stone-900/40 via-stone-900/10 to-stone-950/80",
+  },
+  {
     slug: "dehydrated-garlic-flakes",
-    image: "/images/products/garlic/flakes-1.webp",
-    video: "/videos/products/garlic/flakes.mp4",
-    tag: "Dehydrated",
-    moq: "MOQ 200 KG",
-    color: "from-stone-900/40 via-stone-900/10 to-stone-950/80",
-    variant: "hero",
-    // At md (iPad portrait, 2 cols) this stays a normal cell so row 1 isn't
-    // sparse; it only becomes the wide hero card at lg.
-    span: "lg:col-span-2 lg:row-span-2",
-    height: "h-[340px] md:h-[280px] lg:h-full",
-  },
-  {
-    name: "Dehydrated Garlic Chopped",
-    slug: "dehydrated-garlic-chopped",
-    image: "/images/products/garlic/chopped-1.webp",
-    video: "/videos/products/garlic/chopped.mp4",
-    tag: "Dehydrated",
-    moq: "MOQ 200 KG",
-    color: "from-stone-900/40 via-stone-900/10 to-stone-950/80",
-    variant: "supporting",
-    span: "",
-    height: "h-[260px] md:h-[280px] lg:h-[260px]",
-  },
-  {
-    name: "Dehydrated Garlic Minced",
-    slug: "dehydrated-garlic-minced",
-    image: "/images/products/garlic/minced-1.webp",
-    video: "/videos/products/garlic/minced.mp4",
-    tag: "Dehydrated",
     moq: "MOQ 200 KG",
     color: "from-amber-900/30 via-amber-900/5 to-amber-950/75",
-    variant: "supporting",
-    span: "",
-    height: "h-[260px] md:h-[280px] lg:h-[260px]",
   },
   {
-    name: "Dehydrated Garlic Powder",
     slug: "dehydrated-garlic-powder",
-    image: "/images/products/garlic/powder-1.webp",
-    video: "/videos/products/garlic/powder.mp4",
-    tag: "Dehydrated",
     moq: "MOQ 200 KG",
     color: "from-yellow-900/30 via-yellow-900/5 to-yellow-950/75",
-    variant: "supporting",
-    span: "",
-    height: "h-[260px] md:h-[280px] lg:h-[260px]",
   },
   {
-    name: "Dehydrated Ginger Powder",
-    slug: "dehydrated-ginger-powder",
-    image: "/images/products/ginger/powder-2.jpg",
-    video: "/videos/products/ginger/powder.mp4",
-    tag: "Dehydrated",
-    moq: "MOQ 200 KG",
-    color: "from-orange-900/30 via-orange-900/5 to-orange-950/75",
-    variant: "supporting",
-    span: "",
-    height: "h-[260px] md:h-[280px] lg:h-[260px]",
-  },
-  {
-    name: "Dehydrated Turmeric Powder",
-    slug: "dehydrated-turmeric-powder",
-    image: "/images/products/turmeric/powder-1.webp",
-    video: "/videos/products/turmeric/powder.mp4",
-    tag: "Dehydrated",
+    slug: "turmeric-fingers-whole",
     moq: "MOQ 200 KG",
     color: "from-yellow-800/40 via-yellow-900/10 to-yellow-950/80",
-    variant: "banner",
-    // Full-width banner row introducing the new line — sits below the
-    // 2x2 hero + 4x supporting grid rather than squeezing into it.
-    span: "lg:col-span-4",
-    height: "h-[260px] md:h-[280px] lg:h-[240px]",
+  },
+  {
+    slug: "dehydrated-turmeric-powder",
+    moq: "MOQ 200 KG",
+    color: "from-amber-800/40 via-amber-900/10 to-amber-950/80",
+  },
+  {
+    slug: "dehydrated-ginger-powder",
+    moq: "MOQ 200 KG",
+    color: "from-orange-900/30 via-orange-900/5 to-orange-950/75",
+  },
+  {
+    slug: "byadgi-dried-red-chilli-crushed-flakes",
+    moq: "MOQ 200 KG",
+    color: "from-red-950/40 via-red-950/10 to-stone-950/80",
+  },
+  {
+    slug: "ajwain-carom-seeds",
+    moq: "MOQ 200 KG",
+    color: "from-stone-900/40 via-stone-900/10 to-stone-950/80",
+  },
+  {
+    slug: "kasuri-methi-dried-fenugreek-leaves",
+    moq: "MOQ 200 KG",
+    color: "from-emerald-950/35 via-emerald-950/10 to-stone-950/80",
+  },
+  {
+    slug: "isabgol-whole-husk",
+    moq: "MOQ 200 KG",
+    color: "from-stone-900/40 via-stone-900/10 to-stone-950/80",
+  },
+  {
+    slug: "ashwagandha-dried-whole-roots",
+    moq: "MOQ 200 KG",
+    color: "from-amber-950/35 via-amber-950/10 to-stone-950/80",
   },
 ];
+
+const featured = featuredConfig.flatMap((entry) => {
+  const product = getProductBySlug(entry.slug);
+  return product ? [{ ...product, ...entry }] : [];
+});
 
 export function ProductShowcase() {
   const { t } = useLanguage();
@@ -131,49 +107,52 @@ export function ProductShowcase() {
           </Link>
         </div>
 
-        {/* Bento grid — 1 hero card + 4 supporting cards + full-width banner */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2 gap-5 md:gap-6 lg:gap-6 lg:auto-rows-fr">
+        {/* Symmetrical 12-card product grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {featured.map((product, i) => {
             const pd = t.productData[product.slug];
             const name = pd?.name ?? product.name;
-            const tag = pd?.category ?? product.tag;
+            const tag =
+              pd?.category ??
+              t.categoriesLabels[product.categorySlug as keyof typeof t.categoriesLabels] ??
+              product.category;
             return (
-            <ScrollReveal key={product.slug} delay={i * 0.08} className={product.span}>
+            <ScrollReveal key={product.slug} delay={(i % 4) * 0.06}>
               <Link
                 href={`/products/${product.slug}`}
                 className="group block h-full"
                 onMouseEnter={() => setHoveredSlug(product.slug)}
                 onMouseLeave={() => setHoveredSlug(null)}
               >
-                <div className={`relative ${product.height} rounded-[var(--radius-lg)] overflow-hidden cursor-pointer shadow-card hover:shadow-card-hover transition-shadow duration-300`}>
+                <div className="relative aspect-square rounded-[var(--radius-lg)] overflow-hidden cursor-pointer shadow-card hover:shadow-card-hover transition-shadow duration-300">
                   <HoverVideoMedia
                     src={product.image}
                     video={product.video}
                     alt={name}
-                    sizes={CARD_SIZES[product.variant]}
+                    sizes={CARD_SIZES}
                     isHovered={hoveredSlug === product.slug}
                   />
                   <div
                     className={`absolute inset-0 bg-gradient-to-t ${product.color} transition-opacity duration-300 group-hover:opacity-90 pointer-events-none`}
                   />
 
-                  <div className="absolute top-5 left-5 z-10 flex items-center gap-2">
-                    <span className="text-[12px] lg:text-[9px] tracking-[0.2em] uppercase font-semibold px-3 py-1.5 rounded-full bg-gold/90 backdrop-blur-sm text-white border border-gold/30">
+                  <div className="absolute top-4 left-4 right-14 z-10 flex flex-wrap items-center gap-1.5">
+                    <span className="text-[11px] lg:text-[9px] tracking-[0.16em] uppercase font-semibold px-2.5 py-1 rounded-full bg-gold/90 backdrop-blur-sm text-white border border-gold/30">
                       {tag}
                     </span>
-                    <span className="text-[12px] lg:text-[9px] tracking-[0.15em] uppercase font-medium px-2.5 py-1.5 rounded-full bg-white/10 backdrop-blur-sm text-white/90 border border-white/15">
+                    <span className="text-[11px] lg:text-[9px] tracking-[0.14em] uppercase font-medium px-2.5 py-1 rounded-full bg-white/10 backdrop-blur-sm text-white/90 border border-white/15">
                       {product.moq}
                     </span>
                   </div>
 
-                  <div className="absolute top-5 right-5 z-10 opacity-0 scale-75 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300">
+                  <div className="absolute top-4 right-4 z-10 opacity-0 scale-75 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300">
                     <div className="w-9 h-9 rounded-full bg-gold flex items-center justify-center shadow-gold">
                       <ArrowUpRight className="w-4 h-4 text-white" />
                     </div>
                   </div>
 
-                  <div className="absolute bottom-0 left-0 right-0 p-6 z-10">
-                    <h3 className="text-xl lg:text-2xl font-semibold text-white font-[family-name:var(--font-display)]">
+                  <div className="absolute bottom-0 left-0 right-0 p-5 z-10">
+                    <h3 className="text-lg lg:text-xl leading-snug font-semibold text-white font-[family-name:var(--font-display)]">
                       {name}
                     </h3>
                     <span className="inline-block mt-1 text-xs text-white/80 opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all duration-300">
