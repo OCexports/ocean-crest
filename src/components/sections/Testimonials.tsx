@@ -29,7 +29,7 @@ const testimonials = [
 export function Testimonials() {
   const { t } = useLanguage();
   return (
-    <section className="py-24 lg:py-32 bg-stone">
+    <section className="pt-12 lg:pt-16 pb-24 lg:pb-32 bg-stone">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <ScrollReveal>
           <div className="text-center mb-14 lg:mb-16">
