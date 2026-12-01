@@ -27,7 +27,6 @@ const socialIcons: Record<string, (p: IconProps) => React.ReactElement> = {
 const footerLinks = [
   { key: "home", href: "/" },
   { key: "about", href: "/about" },
-  { key: "products", href: "/products" },
   // { key: "certificates", href: "/certificates" }, // hidden for now — re-enable later
   { key: "contact", href: "/contact" },
 ] as const;
@@ -38,7 +37,7 @@ const productLinks = [
   { slug: "dehydrated-amla-powder", label: "Amla Powder" },
   { slug: "dehydrated-turmeric-powder", label: "Turmeric Powder" },
   { slug: "dehydrated-ginger-powder", label: "Ginger Powder" },
-  { slug: "byadgi-dried-red-chilli-crushed-flakes", label: "Red Chilli (Byadgi & Kashmiri)" },
+  { slug: "byadgi-dried-red-chilli-crushed-flakes", label: "Red Chilli" },
   { slug: "ajwain-carom-seeds", label: "Ajwain (Carom)" },
   { slug: "kasuri-methi-dried-fenugreek-leaves", label: "Kasuri Methi" },
   { slug: "tamarind-whole-pods-fingers", label: "Tamarind" },
@@ -56,114 +55,139 @@ export function Footer() {
       <div className="gold-line" />
 
       <div className="bg-stone text-ink relative overflow-hidden">
-        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 py-24 lg:py-32">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-            {/* Brand */}
-            <div>
-              <div className="mb-6">
-                <Link
-                  href="/"
-                  dir="ltr"
-                  onClick={() => scrollToTop()}
-                  className="inline-flex flex-col items-center gap-2 cursor-pointer"
-                >
-                  <Image
-                    src="/images/brand/OC MONOGRAM.png"
-                    alt="OC monogram"
-                    width={160}
-                    height={160}
-                    sizes="128px"
-                    loading="lazy"
-                    className="h-28 lg:h-32 w-auto object-contain"
-                  />
-                  <span className="text-[15px] lg:text-[18px] font-semibold tracking-[0.12em] uppercase font-[family-name:var(--font-display)] text-primary leading-none whitespace-nowrap">
-                    Ocean Crest Exports
-                  </span>
-                </Link>
+        <div className="relative z-10 w-full max-w-[1440px] mx-auto px-6 lg:px-10 py-24 lg:py-32">
+          <div className="grid grid-cols-1 lg:grid-cols-4 gap-10">
+            {/* Left Area: Products Grid -> Horizontal Nav -> Symmetrical Brand & Badges Crest */}
+            <div className="lg:col-span-3 flex flex-col justify-between gap-8">
+              {/* Top — Bold Products Grid */}
+              <div>
+                <h3 className="text-sm font-semibold tracking-wider uppercase text-primary mb-5">
+                  {t.footer.products}
+                </h3>
+                <ul className="grid grid-cols-2 sm:grid-cols-[repeat(4,auto)] sm:justify-between gap-x-4 md:gap-x-6 gap-y-3.5">
+                  {productLinks.map((link) => (
+                    <li key={link.slug}>
+                      <Link
+                        href={`/products/${link.slug}`}
+                        className="text-[13px] sm:text-sm md:text-base font-semibold text-primary hover:text-gold-deep transition-colors cursor-pointer whitespace-nowrap"
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              {/* Registrations — transparent logos sit directly on the beige footer */}
-              <div className="flex items-center gap-5" dir="ltr">
-                <Image
-                  src="/images/brand/fssai.webp"
-                  alt="FSSAI"
-                  width={360}
-                  height={178}
-                  sizes="120px"
-                  loading="lazy"
-                  className="h-14 w-auto object-contain"
-                />
-                <Image
-                  src="/images/brand/msme.webp"
-                  alt="MSME — Micro, Small & Medium Enterprises"
-                  width={360}
-                  height={135}
-                  sizes="150px"
-                  loading="lazy"
-                  className="h-14 w-auto object-contain"
-                />
-              </div>
-              {/* Social */}
-              <div className="flex gap-3 mt-6">
-                {Object.entries(companyInfo.social).map(([name, url]) => {
-                  const Icon = socialIcons[name];
-                  return (
-                    <a
-                      key={name}
-                      href={url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-11 h-11 rounded-full bg-primary/10 flex items-center justify-center text-primary hover:bg-gold/25 hover:text-gold-deep transition-all cursor-pointer"
-                      aria-label={name}
-                    >
-                      {Icon ? (
-                        <Icon className="w-4 h-4" />
-                      ) : (
-                        <span className="text-xs font-bold uppercase">
-                          {name[0]}
-                        </span>
-                      )}
-                    </a>
-                  );
-                })}
-              </div>
-            </div>
 
-            {/* Quick Links */}
-            <div>
-              <h3 className="text-sm font-semibold tracking-wider uppercase text-primary mb-4">
-                {t.footer.quickLinks}
-              </h3>
-              <ul className="space-y-2.5">
+              {/* Middle — Horizontal Navigation Links */}
+              <nav
+                aria-label={t.footer.quickLinks}
+                className="pt-6 border-t border-edge flex w-full items-center justify-between px-2 sm:px-6 lg:px-10"
+              >
                 {footerLinks.map((link) => (
-                  <li key={link.key}>
-                    <Link
-                      href={link.href}
-                      className="text-sm text-ink-muted hover:text-gold-deep transition-colors cursor-pointer"
-                    >
-                      {t.nav[link.key]}
-                    </Link>
-                  </li>
+                  <Link
+                    key={link.key}
+                    href={link.href}
+                    className="text-sm md:text-base font-semibold text-primary hover:text-gold-deep transition-colors cursor-pointer whitespace-nowrap"
+                  >
+                    {t.nav[link.key]}
+                  </Link>
                 ))}
-              </ul>
-            </div>
+              </nav>
 
-            {/* Products */}
-            <div>
-              <h3 className="text-sm font-semibold tracking-wider uppercase text-primary mb-4">
-                {t.footer.products}
-              </h3>
-              <ul className="space-y-2.5">
-                {productLinks.map((link) => (
-                  <li key={link.slug}>
-                    <Link
-                      href={`/products/${link.slug}`}
-                      className="text-sm text-ink-muted hover:text-gold-deep transition-colors cursor-pointer"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+              {/* Bottom — Symmetrical Brand & Certification Crest */}
+              <div
+                dir="ltr"
+                className="pt-6 border-t border-edge grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-8 md:gap-6 lg:gap-8 min-[1400px]:gap-14"
+              >
+                {/* Left Badges: FSSAI & APEDA */}
+                <div className="flex items-center justify-center md:justify-end gap-5 xl:gap-6">
+                  <Image
+                    src="/images/brand/fssai.webp"
+                    alt="FSSAI"
+                    width={360}
+                    height={178}
+                    sizes="(min-width: 1280px) 130px, 100px"
+                    loading="lazy"
+                    className="h-12 xl:h-16 w-auto object-contain"
+                  />
+                  <Image
+                    src="/images/brand/apeda logo.png"
+                    alt="APEDA"
+                    width={400}
+                    height={306}
+                    sizes="(min-width: 1280px) 105px, 73px"
+                    loading="lazy"
+                    className="h-14 xl:h-20 w-auto object-contain"
+                  />
+                </div>
+
+                {/* Center: Enlarged OC Brand + Social Icons */}
+                <div className="flex flex-col items-center">
+                  <Link
+                    href="/"
+                    onClick={() => scrollToTop()}
+                    className="inline-flex flex-col items-center gap-0 cursor-pointer"
+                  >
+                    <Image
+                      src="/images/brand/OC MONOGRAM.png"
+                      alt="OC monogram"
+                      width={200}
+                      height={200}
+                      sizes="(min-width: 1024px) 144px, 128px"
+                      loading="lazy"
+                      className="h-32 lg:h-36 w-auto object-contain"
+                    />
+                    <span className="-mt-6 lg:-mt-7 text-[17px] lg:text-[18px] xl:text-[21px] font-semibold tracking-[0.11em] uppercase font-[family-name:var(--font-display)] text-primary leading-none whitespace-nowrap">
+                      Ocean Crest Exports
+                    </span>
+                  </Link>
+                  <div className="flex items-center justify-center gap-3 mt-4">
+                    {Object.entries(companyInfo.social).map(([name, url]) => {
+                      const Icon = socialIcons[name];
+                      return (
+                        <a
+                          key={name}
+                          href={url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="w-11 h-11 rounded-full bg-primary/10 flex items-center justify-center text-primary hover:bg-gold/25 hover:text-gold-deep transition-all cursor-pointer"
+                          aria-label={name}
+                        >
+                          {Icon ? (
+                            <Icon className="w-4 h-4" />
+                          ) : (
+                            <span className="text-xs font-bold uppercase">
+                              {name[0]}
+                            </span>
+                          )}
+                        </a>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Right Badges: MSME & Spices Board */}
+                <div className="flex items-center justify-center md:justify-start gap-5 xl:gap-6">
+                  <Image
+                    src="/images/brand/msme.webp"
+                    alt="MSME — Micro, Small & Medium Enterprises"
+                    width={360}
+                    height={135}
+                    sizes="(min-width: 1280px) 172px, 130px"
+                    loading="lazy"
+                    className="h-12 xl:h-16 w-auto object-contain"
+                  />
+                  <Image
+                    src="/images/brand/spice board of india logo.png"
+                    alt="Spices Board of India"
+                    width={445}
+                    height={430}
+                    sizes="(min-width: 1280px) 84px, 60px"
+                    loading="lazy"
+                    className="h-14 xl:h-20 w-auto object-contain"
+                  />
+                </div>
+              </div>
             </div>
 
             {/* Contact + Map */}
@@ -212,6 +236,10 @@ export function Footer() {
                   <dt className="font-semibold uppercase tracking-wider text-ink-muted shrink-0">IEC</dt>
                   <dd className="text-ink">{companyInfo.registration.iec}</dd>
                 </div>
+                <div className="flex gap-2">
+                  <dt className="font-semibold uppercase tracking-wider text-ink-muted shrink-0">FSSAI</dt>
+                  <dd className="text-ink">{companyInfo.registration.fssai}</dd>
+                </div>
               </dl>
 
               {/* Google Map — data-lenis-prevent so wheel events inside the
@@ -237,7 +265,7 @@ export function Footer() {
           {/* Bottom */}
           <div className="mt-12 pt-8 border-t border-edge flex flex-col md:flex-row items-center justify-between gap-4">
             <p className="text-sm text-ink-muted">
-              &copy; {new Date().getFullYear()} Ocean Crest Exports. {t.footerExtra.copyright}
+              &copy; {new Date().getFullYear()} Ocean Crest Exports. {t.footer.rights}
             </p>
             <div className="flex gap-6 text-sm text-ink-muted">
               <Link

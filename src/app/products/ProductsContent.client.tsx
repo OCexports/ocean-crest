@@ -1,5 +1,6 @@
 "use client";
 
+import { Suspense } from "react";
 import Link from "next/link";
 import { ScrollReveal } from "@/components/animations/ScrollReveal";
 import { CTABanner } from "@/components/sections/CTABanner";
@@ -44,7 +45,24 @@ export function ProductsContent() {
 
       <section className="py-16 lg:py-24 bg-stone">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <ProductsSection />
+          <Suspense
+            fallback={
+              <div className="space-y-10">
+                <div className="flex flex-wrap gap-3">
+                  {Array.from({ length: 4 }).map((_, i) => (
+                    <div key={i} className="h-10 w-36 rounded-full bg-stone-200/70 animate-pulse" />
+                  ))}
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {Array.from({ length: 6 }).map((_, i) => (
+                    <div key={i} className="aspect-[4/3] rounded-[var(--radius-lg)] bg-stone-200/60 animate-pulse" />
+                  ))}
+                </div>
+              </div>
+            }
+          >
+            <ProductsSection />
+          </Suspense>
         </div>
       </section>
 

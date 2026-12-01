@@ -185,11 +185,12 @@ export function Header() {
                           <div className="p-1.5">
                             {item.children.map((child) => (
                               <Link
-                                key={child.name}
+                                key={child.slug}
                                 href={child.href}
+                                onClick={() => setActiveDropdown(null)}
                                 className="flex items-center justify-between px-4 py-2.5 text-[13px] text-ink-muted hover:text-primary hover:bg-stone-100 rounded-lg transition-all duration-150 cursor-pointer group/item focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
                               >
-                                {child.name}
+                                {t.categoriesLabels[child.slug as keyof typeof t.categoriesLabels] ?? child.name}
                                 <ArrowRight className="w-3 h-3 opacity-0 -translate-x-1 group-hover/item:opacity-50 group-hover/item:translate-x-0 transition-all duration-200" />
                               </Link>
                             ))}
@@ -309,12 +310,12 @@ export function Header() {
                         <div className="pl-4 pb-2">
                           {item.children.map((child) => (
                             <Link
-                              key={child.name}
+                              key={child.slug}
                               href={child.href}
                               onClick={() => setIsMobileOpen(false)}
                               className="block px-2 py-2.5 text-sm text-white/70 hover:text-gold transition-colors cursor-pointer"
                             >
-                              {child.name}
+                              {t.categoriesLabels[child.slug as keyof typeof t.categoriesLabels] ?? child.name}
                             </Link>
                           ))}
                         </div>

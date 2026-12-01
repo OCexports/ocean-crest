@@ -3,14 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { m, AnimatePresence, useReducedMotion } from "framer-motion";
-import { Play } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ProductImagePlaceholder } from "./ProductImagePlaceholder";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 
 interface ProductGalleryProps {
   images: string[];
-  /** Optional video clip — when provided, prepended to the gallery as the first slide. */
+  /** Optional video clip — when provided, appended after images in the slideshow loop. */
   video?: string;
   /** Poster image used for the video thumbnail and as a fallback while the clip loads. */
   videoPoster?: string;
@@ -30,9 +29,9 @@ export function ProductGallery({
   alt,
 }: ProductGalleryProps) {
   const { t } = useLanguage();
-  // Images first so the page opens on the primary product photo (cheap to load);
-  // video appended at the end so the heavy MP4 is only fetched when the user
-  // explicitly opts in via the thumbnail.
+  // Images first so the page opens on the primary product photo;
+  // video appended at the end so the slideshow cycles through all photos
+  // before playing the video and looping back to photo 0.
   const slides: Slide[] = [];
   for (const src of images) slides.push({ type: "image", src });
   if (video) slides.push({ type: "video", src: video, poster: videoPoster ?? images[0] });
@@ -50,20 +49,23 @@ export function ProductGallery({
   const [isPaused, setIsPaused] = useState(false);
   const reducedMotion = useReducedMotion();
 
-  const SLIDE_MS = 4500;
-  // Remaining time on the current slide's countdown, in ms. Only reset when
-  // the slide itself changes — pausing/resuming (hover) just stops/starts the
-  // tick below without losing progress, so brief cursor jitter near the
-  // gallery doesn't restart the full countdown every time.
+  const SLIDE_MS = 3500;
+  // Remaining time on the current slide's countdown, in ms. Reset whenever
+  // the slide changes or a thumbnail is explicitly selected — pausing on main
+  // viewer hover only suspends the tick without losing progress.
   const remainingRef = useRef(SLIDE_MS);
   useEffect(() => {
     remainingRef.current = SLIDE_MS;
   }, [active]);
 
-  // Auto-advancing slideshow. Paused on hover, honors prefers-reduced-motion,
-  // and never advances away from an active video — the video autoplays and
-  // loops on its own; auto-advancing over it would cut playback short with
-  // no way to resume (native controls are intentionally hidden).
+  const selectSlide = (index: number) => {
+    remainingRef.current = SLIDE_MS;
+    setActive(index);
+  };
+
+  // Auto-advancing photo slideshow. Paused on main-viewer hover, honors
+  // prefers-reduced-motion, and waits on the video slide until `onEnded`
+  // advances back to slide 0.
   useEffect(() => {
     if (slidesLength <= 1 || isPaused || reducedMotion) return;
     if (activeSlideType === "video") return;
@@ -77,21 +79,17 @@ export function ProductGallery({
     return () => clearInterval(id);
   }, [active, isPaused, reducedMotion, slidesLength, activeSlideType]);
 
-  // When the active slide is a video, autoplay it; otherwise pause + reset.
-  useEffect(() => {
-    const el = videoRef.current;
+  // Trigger muted-inline autoplay as soon as the video node mounts (after
+  // AnimatePresence mode="wait" completes the outgoing slide's exit).
+  const handleVideoRef = (el: HTMLVideoElement | null) => {
+    videoRef.current = el;
     if (!el) return;
-    if (activeSlideType === "video") {
-      // React doesn't reflect `muted` to the DOM attribute; some mobile Safari
-      // builds need the property/`defaultMuted` set for muted-inline autoplay.
-      el.muted = true;
-      el.defaultMuted = true;
-      el.play().catch(() => {});
-    } else {
-      el.pause();
-      el.currentTime = 0;
-    }
-  }, [active, activeSlideType]);
+    // React doesn't reflect `muted` to the DOM attribute; some mobile Safari
+    // builds need the property/`defaultMuted` set for muted-inline autoplay.
+    el.muted = true;
+    el.defaultMuted = true;
+    el.play().catch(() => {});
+  };
 
   // Empty → placeholder.
   if (slides.length === 0) {
@@ -139,14 +137,21 @@ export function ProductGallery({
               />
             ) : (
               <video
-                ref={videoRef}
+                ref={handleVideoRef}
                 src={current.src}
                 poster={current.poster}
                 muted
-                loop
                 playsInline
                 autoPlay
-                preload="metadata"
+                preload="auto"
+                onEnded={() => {
+                  if (slidesLength > 1) {
+                    setActive(0);
+                  } else if (videoRef.current) {
+                    videoRef.current.currentTime = 0;
+                    videoRef.current.play().catch(() => {});
+                  }
+                }}
                 className="absolute inset-0 w-full h-full object-cover bg-black"
               />
             )}
@@ -171,7 +176,8 @@ export function ProductGallery({
             <button
               key={i}
               type="button"
-              onClick={() => setActive(i)}
+              onClick={() => selectSlide(i)}
+              onMouseEnter={() => selectSlide(i)}
               aria-label={
                 slide.type === "video"
                   ? t.gallery.viewVideo
@@ -197,13 +203,6 @@ export function ProductGallery({
                   slide.type === "image" && !isLocalImage(slide.src)
                 }
               />
-              {slide.type === "video" && (
-                <span className="absolute inset-0 flex items-center justify-center bg-black/30">
-                  <span className="w-8 h-8 rounded-full bg-white/95 flex items-center justify-center shadow-modal">
-                    <Play className="w-3.5 h-3.5 text-primary ml-0.5" fill="currentColor" />
-                  </span>
-                </span>
-              )}
             </button>
           ))}
         </div>

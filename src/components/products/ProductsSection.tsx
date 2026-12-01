@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { m, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
@@ -14,17 +15,22 @@ import { useLanguage } from "@/lib/i18n/LanguageContext";
 
 export function ProductsSection() {
   const { t } = useLanguage();
-  const [active, setActive] = useState("all");
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const rawCategory = searchParams.get("category");
+  const active = categories.some((c) => c.slug === rawCategory)
+    ? (rawCategory as string)
+    : "all";
   const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
   const filtered = getProductsByCategory(active);
 
-  // Consecutive products sharing a category + family form one group (one sub-heading).
-  type Group = { categorySlug: string; family?: string; items: Product[] };
-  const groups: Group[] = [];
+  // Group products by main category so each category renders in one continuous grid.
+  type CategoryGroup = { categorySlug: string; items: Product[] };
+  const groups: CategoryGroup[] = [];
   for (const p of filtered) {
-    const last = groups[groups.length - 1];
-    if (last && last.categorySlug === p.categorySlug && last.family === p.family) last.items.push(p);
-    else groups.push({ categorySlug: p.categorySlug, family: p.family, items: [p] });
+    const existing = groups.find((g) => g.categorySlug === p.categorySlug);
+    if (existing) existing.items.push(p);
+    else groups.push({ categorySlug: p.categorySlug, items: [p] });
   }
   const order = new Map(filtered.map((p, i) => [p.slug, i]));
 
@@ -35,7 +41,12 @@ export function ProductsSection() {
         {categories.map((cat) => (
           <button
             key={cat.slug}
-            onClick={() => setActive(cat.slug)}
+            onClick={() =>
+              router.replace(
+                cat.slug === "all" ? "/products" : `/products?category=${cat.slug}`,
+                { scroll: false },
+              )
+            }
             className={cn(
               "px-5 py-2.5 text-sm font-medium rounded-full border transition-all duration-200 cursor-pointer whitespace-nowrap",
               active === cat.slug
@@ -48,7 +59,7 @@ export function ProductsSection() {
         ))}
       </div>
 
-      {/* Product Grid with animation — grouped by category (All view) and by product family */}
+      {/* Product Grid with animation — grouped by main category */}
       <AnimatePresence mode="wait">
         <m.div
           key={active}
@@ -58,13 +69,11 @@ export function ProductsSection() {
           transition={{ duration: 0.25 }}
           className="space-y-12"
         >
-          {groups.map((group, gi) => {
-            const showCategory =
-              active === "all" && (gi === 0 || groups[gi - 1].categorySlug !== group.categorySlug);
+          {groups.map((group) => {
             const cat = categories.find((c) => c.slug === group.categorySlug);
             return (
-              <div key={`${group.categorySlug}-${group.family ?? "single"}-${gi}`}>
-                {showCategory && cat && (
+              <div key={group.categorySlug}>
+                {active === "all" && cat && (
                   <div className="mb-8 mt-4 first:mt-0">
                     <h2 className="text-2xl lg:text-3xl font-semibold text-primary font-[family-name:var(--font-display)]">
                       {t.categoriesLabels[cat.slug as keyof typeof t.categoriesLabels] ?? cat.name}
@@ -72,12 +81,7 @@ export function ProductsSection() {
                     <div className="gold-line-left mt-3" />
                   </div>
                 )}
-                {group.family && (
-                  <h3 className="mb-5 text-[12px] lg:text-[11px] font-medium tracking-[0.25em] uppercase text-gold-deep">
-                    {group.family}
-                  </h3>
-                )}
-                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {group.items.map((product) => {
                     const i = order.get(product.slug) ?? 0;
                     const pd = t.productData[product.slug];
@@ -104,7 +108,7 @@ export function ProductsSection() {
                                     src={product.image}
                                     video={product.video}
                                     alt={name}
-                                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                                    sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                                     isHovered={hoveredSlug === product.slug}
                                   />
                                   <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent group-hover:from-black/10 transition-colors duration-300 pointer-events-none" />

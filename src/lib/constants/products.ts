@@ -39,6 +39,7 @@ export const products: Product[] = [
     family: "Dehydrated White Onion",
     hasPhotography: true,
     image: "/images/products/onion/flakes-1.webp",
+    video: "/videos/products/white onion/flakes.mp4",
     meshBadge: "8–15 mm",
     shortDescription:
       "Pungent, textured 8–15 mm kibbled onion flakes that rehydrate like fresh onion in wet culinary applications.",
@@ -76,6 +77,7 @@ export const products: Product[] = [
     family: "Dehydrated White Onion",
     hasPhotography: true,
     image: "/images/products/onion/chopped-1.webp",
+    video: "/videos/products/white onion/chopped.mp4",
     meshBadge: "3–5 mm",
     shortDescription:
       "Uniform, coarse 3–5 mm cut that bridges visual texture and rapid flavor dispersion.",
@@ -113,6 +115,7 @@ export const products: Product[] = [
     family: "Dehydrated White Onion",
     hasPhotography: true,
     image: "/images/products/onion/minced-1.webp",
+    video: "/videos/products/white onion/minced.mp4",
     meshBadge: "1–3 mm",
     shortDescription:
       "Controlled, small-cut format that rehydrates fast without turning into a powder.",
@@ -150,6 +153,7 @@ export const products: Product[] = [
     family: "Dehydrated White Onion",
     hasPhotography: true,
     image: "/images/products/onion/granules-1.webp",
+    video: "/videos/products/white onion/granules.mp4",
     meshBadge: "0.2–1 mm",
     shortDescription:
       "Free-flowing, sand-like granules that resist clumping and dissolve quickly.",
@@ -187,6 +191,7 @@ export const products: Product[] = [
     family: "Dehydrated White Onion",
     hasPhotography: true,
     image: "/images/products/onion/powder-1.webp",
+    video: "/videos/products/white onion/powder.mp4",
     meshBadge: "80–100+ Mesh",
     shortDescription:
       "Fine dust that disperses instantly — the ultimate flavor-enhancement ingredient for industrial food manufacturing.",
@@ -428,6 +433,7 @@ export const products: Product[] = [
     categorySlug: "dehydrated-vegetables",
     hasPhotography: true,
     image: "/images/products/amla/powder-1.webp",
+    video: "/videos/products/amla/powder.mp4",
     meshBadge: "60–80 Mesh",
     shortDescription:
       "Astringent botanical celebrated for its heat-stable Vitamin C and complex tannins.",
@@ -465,7 +471,7 @@ export const products: Product[] = [
     family: "Turmeric",
     hasPhotography: true,
     image: "/images/products/turmeric/fingers-1.webp",
-    // video: "/videos/products/turmeric/fingers.mp4", // ← add the clip to public/videos/products/turmeric/ and uncomment this line
+    video: "/videos/products/turmeric/fingers.mp4",
     meshBadge: "Whole Fingers",
     shortDescription:
       "Whole dried turmeric rhizomes — the raw form for in-house grinding, extraction and traditional use.",
@@ -549,7 +555,7 @@ export const products: Product[] = [
     family: "Ginger",
     hasPhotography: true,
     image: "/images/products/ginger/fingers-1.webp",
-    // video: "/videos/products/ginger/fingers.mp4", // ← add the clip to public/videos/products/ginger/ and uncomment this line
+    video: "/videos/products/ginger/fingers.mp4",
     meshBadge: "Whole Fingers",
     shortDescription:
       "Whole dried ginger rhizomes with a warm, pungent aroma — the raw form for grinding, extraction and masala blends.",
@@ -632,6 +638,7 @@ export const products: Product[] = [
     family: "Red Chilli",
     hasPhotography: true,
     image: "/images/products/chilli/byadgi-flakes-1.webp",
+    video: "/videos/products/bydagi dried red chilli/flakes.mp4",
     meshBadge: "150–200+ ASTA",
     shortDescription:
       "Intense crimson pigmentation with a very mild, palatable heat — coarse flakes with visible seeds.",
@@ -669,6 +676,7 @@ export const products: Product[] = [
     family: "Red Chilli",
     hasPhotography: true,
     image: "/images/products/chilli/byadgi-powder-1.webp",
+    video: "/videos/products/bydagi dried red chilli/powder.mp4",
     meshBadge: "Min 150 ASTA",
     shortDescription:
       "Globally renowned for extraordinarily high natural color value without overwhelming spiciness.",
@@ -708,6 +716,7 @@ export const products: Product[] = [
     family: "Red Chilli",
     hasPhotography: true,
     image: "/images/products/chilli/kashmiri-flakes-1.webp",
+    video: "/videos/products/kashmiri dried red chilli/falkes.mp4",
     meshBadge: "50–80 ASTA",
     shortDescription:
       "Vibrant red color with an exceptionally low, gentle heat — coarse flakes with minimal seeds.",
@@ -745,6 +754,7 @@ export const products: Product[] = [
     family: "Red Chilli",
     hasPhotography: true,
     image: "/images/products/chilli/kashmiri-powder-1.webp",
+    video: "/videos/products/kashmiri dried red chilli/powder.mp4",
     meshBadge: "40–60 Mesh",
     shortDescription:
       "The culinary gold standard for rich, bright red coloring while keeping dishes mild.",
@@ -782,6 +792,7 @@ export const products: Product[] = [
     family: "Ajwain",
     hasPhotography: true,
     image: "/images/products/ajwain/seeds-1.webp",
+    video: "/videos/products/ajwain/seeds.mp4",
     meshBadge: "99% Purity",
     shortDescription:
       "Intensely pungent, thyme-like seeds with a naturally high concentration of volatile thymol oil.",
@@ -819,6 +830,7 @@ export const products: Product[] = [
     family: "Ajwain",
     hasPhotography: true,
     image: "/images/products/ajwain/powder-1.webp",
+    video: "/videos/products/ajwain/powder.mp4",
     meshBadge: "40–60 Mesh",
     shortDescription:
       "Sharp, herbaceous kick of carom seeds in a finely milled format that retains volatile oils.",
@@ -856,6 +868,7 @@ export const products: Product[] = [
     family: "Dried Fenugreek",
     hasPhotography: true,
     image: "/images/products/kasuri-methi/leaves-1.webp",
+    video: "/videos/products/kasuri methi/leaves.mp4",
     meshBadge: "Whole Leaves",
     shortDescription:
       "Highly aromatic dehydrated fenugreek foliage with an intense, sweet, maple-like aroma.",
@@ -893,6 +906,7 @@ export const products: Product[] = [
     family: "Dried Fenugreek",
     hasPhotography: true,
     image: "/images/products/kasuri-methi/powder-1.webp",
+    video: "/videos/products/kasuri methi/powder.mp4",
     meshBadge: "40–60 Mesh",
     shortDescription:
       "Signature earthy, sweet fenugreek aroma in a ready-to-mix format for industrial and culinary use.",
@@ -930,6 +944,7 @@ export const products: Product[] = [
     family: "Tamarind",
     hasPhotography: true,
     image: "/images/products/tamarind/pods-1.webp",
+    video: "/videos/products/tamarind/fingers.mp4",
     meshBadge: "Max 5% Seed",
     shortDescription:
       "Compressed, deseeded fibrous pulp — the foundational natural acidulant of South Asian and Latin American cuisines.",
@@ -965,6 +980,7 @@ export const products: Product[] = [
     family: "Tamarind",
     hasPhotography: true,
     image: "/images/products/tamarind/powder-1.webp",
+    video: "/videos/products/tamarind/powder.mp4",
     meshBadge: "Spray-Dried",
     shortDescription:
       "Refined, cold-water-soluble extract for precise, standardized acidity without added water.",
@@ -1002,6 +1018,7 @@ export const products: Product[] = [
     family: "Isabgol (Psyllium)",
     hasPhotography: true,
     image: "/images/products/isabgol/whole-husk-1.webp",
+    video: "/videos/products/isabgol/whole husk.mp4",
     meshBadge: "85–99% Purity",
     shortDescription:
       "Mucilage-rich outer coating of the Plantago ovata seed — a globally recognized source of soluble dietary fiber.",
@@ -1041,6 +1058,7 @@ export const products: Product[] = [
     family: "Isabgol (Psyllium)",
     hasPhotography: true,
     image: "/images/products/isabgol/husk-powder-1.webp",
+    video: "/videos/products/isabgol/powder.mp4",
     meshBadge: "40–100 Mesh",
     shortDescription:
       "Fine, free-flowing powder milled from the psyllium seed's epidermal skin — maximum viscosity and rapid hydration.",
@@ -1080,6 +1098,7 @@ export const products: Product[] = [
     family: "Ashwagandha",
     hasPhotography: true,
     image: "/images/products/ashwagandha/roots-1.webp",
+    video: "/videos/products/ashwagandha/whole roots.mp4",
     meshBadge: "Whole Roots",
     shortDescription:
       "Raw, graded, dehydrated root sticks — the premier feedstock for extraction and intermediate processing.",
@@ -1117,6 +1136,7 @@ export const products: Product[] = [
     family: "Ashwagandha",
     hasPhotography: true,
     image: "/images/products/ashwagandha/root-powder-1.webp",
+    video: "/videos/products/ashwagandha/powder.mp4",
     meshBadge: "80–100 Mesh",
     shortDescription:
       "Pulverized, shelf-stable raw root capturing the botanical's full natural spectrum.",
@@ -1154,6 +1174,7 @@ export const products: Product[] = [
     family: "Ashwagandha",
     hasPhotography: true,
     image: "/images/products/ashwagandha/extract-powder-1.webp",
+    video: "/videos/products/ashwagandha/standarized root powder.mp4",
     meshBadge: "2.5–10% Withanolides",
     shortDescription:
       "Concentrated extract standardized to a guaranteed withanolide percentage for exact, repeatable dosing.",
@@ -1191,6 +1212,7 @@ export const products: Product[] = [
     family: "Ashwagandha",
     hasPhotography: true,
     image: "/images/products/ashwagandha/capsules-1.webp",
+    video: "/videos/products/ashwagandha/capsules.mp4",
     meshBadge: "300–600 mg Capsules",
     shortDescription:
       "Retail-ready standardized Ashwagandha capsules, manufactured in a WHO-GMP / US-FDA registered facility.",
